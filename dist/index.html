@@ -34,6 +34,61 @@
 @media(max-width:1050px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.links{gap:15px}.hero h1{font-size:clamp(2.75rem,5.4vw,4.3rem)}}
 @media(max-width:860px){.nav{min-height:70px;flex-wrap:wrap;gap:12px}.mobile-toggle{display:block}.links{display:none;width:100%;padding:0 0 18px;flex-direction:column;align-items:stretch;gap:12px}.links.open{display:flex}.links a:not(.button){padding:6px 0}}
 @media(max-width:720px){.work-grid{grid-template-columns:1fr}.work-card{padding:23px}.hero h1{max-width:15ch}}
+/* Portfolio photographs from piketremor.github.io/gallery.html.
+Terrain illustration from www.maineforestlab.com (3dDEMr26.PNG). */
+.work-card{--inset:27px;padding:var(--inset);border-top:1px solid var(--line)}
+.work-photo{display:block;width:calc(100% + 2 * var(--inset));margin:calc(-1 * var(--inset)) calc(-1 * var(--inset)) 7px;aspect-ratio:1.85;object-fit:cover}
+.work-photo[src$="terrain.png"]{object-fit:contain;background:white}
+.work-photo[src$="conifer-stand.jpg"]{object-position:50% 65%}
+@media(max-width:720px){.work-card{--inset:23px}}
+
+.map-open{position:relative;cursor:zoom-in;display:block;margin:calc(-1 * var(--inset)) calc(-1 * var(--inset)) 7px;background:white;border:0;padding:0;width:calc(100% + 2 * var(--inset));aspect-ratio:1.85}
+.map-open img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.map-open span{position:absolute;right:0;bottom:0;background:var(--forest);color:white;padding:5px 8px;font-size:12px}
+#maps{width:min(1050px,95vw);max-height:90vh;border:none;padding:22px;color:var(--ink);background:var(--paper)}
+#maps::backdrop{background:#10261ed9}
+#maps button{float:right;background:var(--forest);color:white;border:none;padding:9px 15px;cursor:pointer}
+#maps h2{font-size:1.8rem;margin-bottom:12px}
+#maps section{padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin:16px 0}
+#maps img{width:100%;display:block}
+#maps a{color:var(--forest);font-weight:bold}
+
+:root{--paper:#f6f3ea;--ink:#182f30;--forest:#163c3c;--line:#c9c8b9;--muted:#435657}
+.top{border-top:4px solid var(--forest)}
+.brand{font: bold 1.4rem Georgia;letter-spacing:-.035em}
+.hero{position:relative;isolation:isolate;background:#193839;padding:0}
+.hero-layout{display:block;padding:clamp(56px,7vw,108px) 0}
+.hero-image{position:absolute;inset:0;margin:0;height:100%;min-height:0;z-index:-2}
+.hero-image img{object-position:center 49%}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#102929f7,#112a29bc 41%,#10292908 87%)}
+.hero-image figcaption{display:none}
+.hero h1{max-width:16ch;text-wrap:balance;font-size:clamp(2.65rem,5.6vw,5.6rem);line-height:1.02}
+.hero p{max-width:45ch;color:#fff}
+.hero .eyebrow,.eyebrow,.work-type{font:normal .78rem/1.5 monospace;letter-spacing:.065em}
+.hero .eyebrow{max-width:none;margin-top:0;color:#f5dfaa}
+.hero .actions{gap:28px}
+.hero .actions .button,.nav .button{background:none;color:inherit;border:none;border-bottom:1px solid currentColor;padding:4px 0;min-height:0;border-radius:0}
+.section{padding:clamp(44px,5vw,80px) 0}
+.work{background:var(--paper)}
+.work-grid{gap:54px 32px}
+.work-card{--inset:0px;border:0;padding:0;gap:12px;background:none}
+.work-card h3,.service h3{font:normal 1.7rem/1.14 Georgia;letter-spacing:-.025em}
+.work-card .work-type{color:#814825}
+.work-scale{border:0;padding:0;gap:5px}
+.work-scale strong,.work-scale span{font:italic 1rem Georgia;color:#53635b}
+.work-card .work-value{border-top:1px solid var(--line);padding-top:12px}
+.work-card .work-value strong{display:inline;margin-right:.45em}
+.work-card .work-value strong:after{content:"."}
+.work-card .sample{display:flex;aspect-ratio:1.85;background:white;align-items:center;margin-bottom:7px;text-decoration:none}
+.sample img{width:100%}
+.carbon{display:block;margin-bottom:7px;cursor:zoom-in}.carbon img{display:block;width:100%;height:auto}
+.service-grid{border:0;column-gap:5%}
+.service{background:none;border:0;border-top:1px solid var(--line);padding:24px 0;min-height:0}
+.approach{background:#e7e7da}
+@media(max-width:760px){.hero:before{background:#102929ae}.hero .actions .button{width:auto}.brand{font-size:1.15rem}.work-grid{row-gap:36px}}
+.approach-grid{row-gap:34px}
+.approach-grid .field-pair{grid-column:1/-1;margin:0;gap:20px}
+@media(max-width:700px){.approach-grid .field-pair{grid-template-columns:1fr;gap:14px}}
 </style>
 </head>
 <body>
@@ -48,32 +103,20 @@
 <section class="hero">
 <div class="wrap hero-layout">
 <div>
-<p class="eyebrow">Independent forest science consulting</p>
-<h1>The forests of tomorrow won't grow themselves.</h1>
-<p>Applied forest science, spatial intelligence, and silvicultural expertise for the next generation of forest management. We help landowners and forestry organizations understand their sites, evaluate management alternatives and plan for the forests they want to grow.</p>
-<div class="actions"><a href="#services" class="button button-light">Explore services</a><a href="#work" class="button button-outline">See what we can build</a></div>
+<p class="eyebrow">Mike Premer, PhD &nbsp; / &nbsp; Forest science consulting</p>
+<h1>The forests of the future won't grow themselves.</h1>
+<p>I work with forest managers and landowners on questions of site productivity, harvest access, inventory design and the economics of thinning.</p>
+<div class="actions"><a href="#services" class="button button-light">Explore services</a><a href="#work" class="button button-outline">Selected work</a></div>
 </div>
 <figure class="hero-image"><img src="assets/mountain-view.jpg" alt="Mountain view over regenerating spruce-fir and tamarack in fall"><figcaption>Regenerating forest landscape</figcaption></figure>
 </div>
 </section>
-<section class="section" id="services">
-<div class="wrap">
-<div class="intro"><div><div class="eyebrow">Services</div><h2>Practical science for complex landscapes.</h2></div><p>Targeted analyses, technical expertise and independent research support, scoped to the decisions your organization needs to make.</p></div>
-<div class="service-grid">
-<article class="service"><div class="service-icon">Site &amp; terrain</div><h3>Precision forest mapping</h3><p>High-resolution characterization of soils, landforms, drainage and moisture regimes to help identify operational constraints and variation in forest site quality.</p><p class="deliverable"><strong>Deliverables:</strong> GIS-ready spatial layers, maps, interpretive reports.</p></article>
-<article class="service"><div class="service-icon">Stand development</div><h3>Applied silviculture</h3><p>Evaluate management alternatives, including regeneration strategies, stand density, thinning and structural development, with attention to site-specific limitations.</p><p class="deliverable"><strong>Deliverables:</strong> management scenario comparisons and technical recommendations.</p></article>
-<article class="service"><div class="service-icon">Quantitative analysis</div><h3>Forest analytics &amp; modeling</h3><p>Translate inventory, research and spatial data into estimates of forest growth, productivity, uncertainty and management outcomes.</p><p class="deliverable"><strong>Deliverables:</strong> analytical reports, reproducible models and decision-support outputs.</p></article>
-<article class="service"><div class="service-icon">Measurement &amp; planning</div><h3>Forest inventory &amp; management planning</h3><p>Design practical inventory programs and sampling strategies, characterize forest resources, and develop management plans grounded in stand conditions and ownership objectives.</p><p class="deliverable"><strong>Deliverables:</strong> inventory design, sampling protocols, stand summaries and management plans.</p></article>
-<article class="service"><div class="service-icon">Carbon &amp; productivity</div><h3>Forest carbon modeling</h3><p>Evaluate forest carbon estimation methods, compare management scenarios and communicate the implications of model choice and uncertainty for carbon and forest productivity analyses.</p><p class="deliverable"><strong>Deliverables:</strong> model evaluations, carbon scenario analyses and technical reviews.</p></article>
-<article class="service"><div class="service-icon">Research partnerships</div><h3>Independent R&amp;D support</h3><p>Specialized support for organizations requiring scientific expertise on a project or recurring basis, including experimental design, legacy trial analysis and independent technical review.</p><p class="deliverable"><strong>Deliverables:</strong> scoped studies, research plans and independent technical assessments.</p></article>
-</div>
-</div>
-</section>
 <section class="section work" id="work">
 <div class="wrap">
-<div class="intro"><div><div class="eyebrow">Selected work</div><h2>From research to working-forest solutions.</h2></div><p>Examples from Mike Premer's research, tool development and operational forestry experience illustrate the kind of problems we can tackle: turning forest measurements, terrain, and climate into useful decision support.</p></div>
+<div class="intro"><div><h2>Selected work</h2></div></div>
 <div class="work-grid">
 <article class="work-card">
+<a class="sample" href="assets/ctrn.png" target="_blank" rel="noopener"><img src="assets/ctrn.png" alt="Enlarge the thinning app screenshot showing the location map, basal area and discount rate controls"></a>
 <div class="work-type">Interactive decision support</div>
 <h3>Commercial thinning support tool</h3>
 <div class="work-scale"><strong>Up to 40 years</strong><span>scenario projection</span></div>
@@ -82,6 +125,7 @@
 <a href="https://glc5xc-mike-premer.shinyapps.io/ctrn/" target="_blank" rel="noopener noreferrer">Explore the research prototype</a>
 </article>
 <article class="work-card">
+<img class="work-photo" src="assets/terrain.png" alt="Illustrative three-dimensional terrain model showing ridges and drainage patterns" loading="lazy" decoding="async">
 <div class="work-type">Operational mapping</div>
 <h3>TRAX: terrain and soil trafficability</h3>
 <div class="work-scale"><strong>5 m</strong><span>terrain-based risk grid</span></div>
@@ -89,6 +133,7 @@
 <p class="work-value"><strong>Consulting application</strong>Identify seasonal operating constraints, inform harvest-unit layout and prioritize field checks. Not a regulatory wetland delineation.</p>
 </article>
 <article class="work-card">
+<button class="map-open" aria-label="Enlarge Bartlett TRAX map and compare with Penobscot"><img src="assets/bartlett.png" alt="TRAX wetness and operability scores across Bartlett Experimental Forest" loading="lazy"><span>Bartlett EF · TRAX ↗</span></button>
 <div class="work-type">Site productivity and hydrology</div>
 <h3>Forest water availability</h3>
 <div class="work-scale"><strong>360 months</strong><span>20 m water-surplus surfaces</span></div>
@@ -96,6 +141,7 @@
 <p class="work-value"><strong>Consulting application</strong>Characterize site variability, drought exposure and the role of water availability in forest growth and management.</p>
 </article>
 <article class="work-card">
+<a class="carbon" href="assets/carbon.png" target="_blank" rel="noopener"><img src="assets/carbon.png" alt="Enlarge carbon model comparison. Growth and yield spans trees to stands, landscape simulation spans stands to regions, and terrestrial flux spans landscapes to the globe."></a>
 <div class="work-type">Carbon modeling and technical review</div>
 <h3>Evaluating forest carbon models</h3>
 <div class="work-scale"><strong>Journal of Forestry</strong><span>peer-reviewed research</span></div>
@@ -104,6 +150,7 @@
 <a href="https://doi.org/10.1007/s44392-025-00056-7" target="_blank" rel="noopener noreferrer">Read the carbon modeling article</a>
 </article>
 <article class="work-card">
+<img class="work-photo" src="assets/northern-hardwoods.jpg" alt="Birch and other northern hardwoods in fall" loading="lazy" decoding="async">
 <div class="work-type">Operational inventory</div>
 <h3>Forest inventory program design</h3>
 <div class="work-scale"><strong>Forest biometrics</strong><span>prior consulting experience</span></div>
@@ -111,6 +158,7 @@
 <p class="work-value"><strong>Consulting application</strong>Design inventory systems, develop sampling plans and translate measurements into useful stand and ownership-level estimates.</p>
 </article>
 <article class="work-card">
+<img class="work-photo" src="assets/haul-road.jpg" alt="A gravel haul road through spruce and fir" loading="lazy">
 <div class="work-type">Management planning</div>
 <h3>Forest management plans</h3>
 <div class="work-scale"><strong>University forests</strong><span>applied planning experience</span></div>
@@ -118,29 +166,55 @@
 <p class="work-value"><strong>Consulting application</strong>Prepare forest management plans, evaluate treatment options and develop practical prescriptions appropriate to site and ownership objectives.</p>
 </article>
 </div>
-<p class="work-note">These examples reflect Mike Premer's prior consulting and academic experience, including University of Maine research supported by the Cooperative Forestry Research Unit and the Northeastern States Research Cooperative. They illustrate professional expertise, not products owned or licensed by MaineForestLab LLC. Consulting engagements use appropriately authorized data and methods developed or licensed for that purpose.</p>
+<p class="work-note">The Cooperative Forestry Research Unit and the Northeastern States Research Cooperative supported the University of Maine research shown here.</p>
 <div class="work-cta"><a class="button button-dark" href="#contact">Discuss a custom project</a><p>Need a similar tool for your own ownership, inventory or region? Let's talk.</p></div>
+</div>
+</section>
+<section class="section" id="services">
+<div class="wrap">
+<div class="intro"><div><h2>Consulting services</h2></div><p>Targeted analyses, technical expertise and independent research support, scoped to the decisions your organization needs to make.</p></div>
+<div class="service-grid">
+<article class="service"><h3>Precision forest mapping</h3><p>High-resolution characterization of soils, landforms, drainage and moisture regimes to help identify operational constraints and variation in forest site quality.</p><p class="deliverable"><strong>Deliverables:</strong> GIS-ready spatial layers, maps, interpretive reports.</p></article>
+<article class="service"><h3>Applied silviculture</h3><p>Evaluate management alternatives, including regeneration strategies, stand density, thinning and structural development, with attention to site-specific limitations.</p><p class="deliverable"><strong>Deliverables:</strong> management scenario comparisons and technical recommendations.</p></article>
+<article class="service"><h3>Forest analytics &amp; modeling</h3><p>Translate inventory, research and spatial data into estimates of forest growth, productivity, uncertainty and management outcomes.</p><p class="deliverable"><strong>Deliverables:</strong> analytical reports, reproducible models and decision-support outputs.</p></article>
+<article class="service"><h3>Forest inventory &amp; management planning</h3><p>Design practical inventory programs and sampling strategies, characterize forest resources, and develop management plans grounded in stand conditions and ownership objectives.</p><p class="deliverable"><strong>Deliverables:</strong> inventory design, sampling protocols, stand summaries and management plans.</p></article>
+<article class="service"><h3>Forest carbon modeling</h3><p>Evaluate forest carbon estimation methods, compare management scenarios and communicate the implications of model choice and uncertainty for carbon and forest productivity analyses.</p><p class="deliverable"><strong>Deliverables:</strong> model evaluations, carbon scenario analyses and technical reviews.</p></article>
+<article class="service"><h3>Independent R&amp;D support</h3><p>Specialized support for organizations requiring scientific expertise on a project or recurring basis, including experimental design, legacy trial analysis and independent technical review.</p><p class="deliverable"><strong>Deliverables:</strong> scoped studies, research plans and independent technical assessments.</p></article>
+</div>
 </div>
 </section>
 <section class="section approach" id="approach">
 <div class="wrap approach-grid">
-<div class="approach-lead"><div class="eyebrow">Our approach</div><h2>Start with the management question.</h2><p>Not every problem requires a new model or a new dataset. We focus on the decisions at hand and select methods that are transparent, defensible and appropriate to the available information.</p><div class="field-pair"><img src="assets/thinned-stand.jpg" alt="Thinned conifer stand with marked trees and blue sky" loading="lazy"><img src="assets/log-landing.jpg" alt="Pulpwood and logs stacked at a forest landing" loading="lazy"></div></div>
+<div class="approach-lead"><div class="eyebrow">Our approach</div><h2>Start with the management question.</h2><p>Not every problem requires a new model or a new dataset. We focus on the decisions at hand and select methods that are transparent, defensible and appropriate to the available information.</p></div>
 <div><div class="step"><span>01</span><div><h3>Define the problem</h3><p>Clarify the objective, geographic extent, existing data, deliverables and desired level of certainty.</p></div></div><div class="step"><span>02</span><div><h3>Analyze &amp; evaluate</h3><p>Apply suitable quantitative or geospatial methods, evaluate alternatives, and communicate assumptions and limitations.</p></div></div><div class="step"><span>03</span><div><h3>Deliver actionable results</h3><p>Provide useful spatial products, reproducible analyses or concise technical recommendations aligned with the project.</p></div></div></div>
+<div class="field-pair"><img src="assets/spruce-plantation.jpg" alt="Young spruce planted among slash and orange hawkweed" loading="lazy"><img src="assets/log-landing.jpg" alt="Pulpwood and logs stacked at a forest landing" loading="lazy"></div>
 </div>
 </section>
 <section class="section principal" id="about">
 <div class="wrap principal-grid">
-<div><div class="eyebrow">About the firm</div><h2>Forestry expertise, grounded in practice.</h2><figure class="principal-portrait"><img src="assets/mike-field.jpg" alt="Mike Premer in a conifer stand wearing a red cruiser vest" loading="lazy"><figcaption>Mike Premer, founder</figcaption></figure></div>
-<div class="principal-copy"><h3>Mike Premer, PhD · Founder</h3><p style="margin-top:14px">Mike is a forest scientist with experience in industrial silviculture R&amp;D, forestry consulting, applied research and quantitative forest management. His professional work spans the Pacific Northwest, Great Lakes, California and northeastern forests, including forest inventory design and implementation, industrial silviculture R&amp;D, and management planning for University of Maine forests.</p><p>MaineForestLab LLC brings this perspective to independent consulting: connecting forest ecology, site conditions and quantitative analysis with the realities of managing working forests.</p><p style="margin-top:18px"><a class="button button-dark" href="cv.html">View professional CV</a></p><div class="qualifications"><div><strong>Forest science</strong><span>PhD and Master of Forestry, Michigan Technological University</span></div><div><strong>Professional experience</strong><span>Industrial R&amp;D and consulting experience</span></div><div><strong>Project geography</strong><span>Based in Maine; available for inquiries across North America</span></div><div><strong>Engagements</strong><span>Project-based and ongoing technical support</span></div></div></div>
+<div><div class="eyebrow">About the firm</div><h2>Mike Premer, PhD</h2><figure class="principal-portrait"><img src="assets/mike-field.jpg" alt="Mike Premer in a conifer stand wearing a red cruiser vest" loading="lazy"><figcaption>Mike Premer, founder</figcaption></figure></div>
+<div class="principal-copy"><h3>Founder, MaineForestLab LLC</h3><p style="margin-top:14px">Mike is a forest scientist with experience in industrial silviculture R&amp;D, forestry consulting, applied research and quantitative forest management. His professional work spans the Pacific Northwest, Great Lakes, California and northeastern forests, including forest inventory design and implementation at Mason, Bruce &amp; Girard (MB&amp;G), silviculture R&amp;D at Rayonier, and management planning for University of Maine forests.</p><p>MaineForestLab LLC brings this perspective to independent consulting: connecting forest ecology, site conditions and quantitative analysis with the realities of managing working forests.</p><p style="margin-top:18px"><a class="button button-dark" href="cv.html">View professional CV</a></p><div class="qualifications"><div><strong>Forest science</strong><span>PhD and Master of Forestry, Michigan Technological University</span></div><div><strong>Professional experience</strong><span>Industrial R&amp;D and consulting experience</span></div><div><strong>Project geography</strong><span>Based in Maine; available for inquiries across North America</span></div><div><strong>Engagements</strong><span>Project-based and ongoing technical support</span></div></div></div>
 </div>
 </section>
 <section class="contact" id="contact">
-<div class="wrap contact-grid"><div><div class="eyebrow">Project inquiries</div><h2>Let's talk about your forest management question.</h2><p>Whether you need an independent assessment, specialized mapping, or additional research capacity, we can discuss the scope of your project and determine whether there's a fit.</p></div>
+<div class="wrap contact-grid"><div><div class="eyebrow">Project inquiries</div><h2>Get in touch.</h2><p>Whether you need an independent assessment, specialized mapping, or additional research capacity, we can discuss the scope of your project and determine whether there's a fit.</p></div>
 <div class="contact-card"><h3>Email MaineForestLab LLC</h3><a class="contact-email" href="mailto:maineforestlab@gmail.com">maineforestlab@gmail.com</a><p>Helpful starting points include your project location, management objective, available data and anticipated timeline.</p><a class="button button-light" href="mailto:maineforestlab@gmail.com?subject=Project%20inquiry%20-%20MaineForestLab%20LLC&amp;body=Hello%20Mike%2C%0A%0AI%27d%20like%20to%20discuss%20a%20potential%20project.%0A%0ALocation%3A%0AObjective%3A%0AAvailable%20data%3A%0ATimeline%3A%0A%0AThank%20you.">Send a project inquiry</a></div>
 </div></section>
 </main>
 <footer class="footer"><div class="wrap foot-grid"><div><div class="foot-brand">MaineForestLab LLC</div><p>Services are provided independently by MaineForestLab LLC; no university endorsement is implied.</p></div><div>© 2026 MaineForestLab LLC</div></div></footer>
+<dialog id="maps" aria-labelledby="maptitle">
+<form method="dialog"><button>Close</button></form>
+<h2 id="maptitle">Seasonal wetness and operability</h2>
+<p>TRAX scores at 5 m resolution. Green indicates comparatively well-drained terrain. Yellow through red indicates increasing risk of seasonal saturation or soft ground. Open water also scores high.</p>
+<section>
+<a href="assets/bartlett.png" target="_blank" rel="noopener">Bartlett Experimental Forest, NH ↗<img src="assets/bartlett.png" alt="Bartlett TRAX scores from 0 to 100"></a>
+<a href="assets/penobscot.png" target="_blank" rel="noopener">Penobscot Experimental Forest, ME ↗<img src="assets/penobscot.png" alt="Penobscot TRAX scores from 0 to 100"></a>
+</section>
+<p>Source: TRAX research handout, Figure 1B–C. These scores describe operating conditions. The separate water-balance model estimates monthly water surplus at 20 m.</p>
+</dialog>
 <script>
+document.querySelector('.map-open').onclick=()=>document.getElementById('maps').showModal();
+
 const menu=document.querySelector('.mobile-toggle'),links=document.querySelector('#navlinks');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 </script>
 </body></html>
